@@ -7,7 +7,7 @@ This `x86_64-linux` NixOS configuration uses dendritic architecture with flake-p
 - `flake.nix` declares inputs and discovers `*.mod.nix` files recursively; `flake.lock` pins dependencies.
 - `hosts/bmo/` assembles the system and user configuration, including generated hardware settings.
 - `modules/` contains reusable features and companion assets, such as `niri/config.kdl` and `fish/functions/open-repo.fish`.
-- `TODOS.md` tracks pending work.
+- Use a local `TODOS.md` to track pending work.
 
 ## Dendritic Architecture & Creating Modules
 

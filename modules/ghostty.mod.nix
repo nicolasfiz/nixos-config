@@ -13,6 +13,8 @@
           mouse-hide-while-typing = true;
           mouse-scroll-multiplier = "discrete:1";
           window-decoration = "false";
+
+          keybind = [ "ctrl+shift+h=write_scrollback_file:paste" ];
         };
       };
     };

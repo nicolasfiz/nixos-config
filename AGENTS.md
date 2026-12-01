@@ -51,7 +51,18 @@ No test framework, custom flake checks, or coverage target exists. Run flake che
 
 ## Commit & Pull Request Guidelines
 
-History uses short summaries such as `fish config`. Write specific, imperative messages and focused commits. PRs should describe affected features, validation results, related issues, and screenshots for visible desktop changes.
+Use `scope: imperative summary` when writing or suggesting commit messages.
+Choose the module or feature name as the scope, the host name for host-specific
+changes, and `flake` for input or lockfile updates. Name the behavior that changes
+or the inputs being updated. Keep each commit focused on one logical change.
+
+```text
+direnv: enable nix-direnv with Fish integration
+ghostty: bind Ctrl+Shift+H to paste scrollback
+git: add diff tools and enable verbose commits
+nix: install dix
+flake: update nixpkgs and Home Manager
+```
 
 ## Configuration Safety
 

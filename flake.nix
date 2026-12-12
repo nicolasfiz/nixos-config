@@ -1,5 +1,5 @@
 {
-  description = "nico nixos system configuration";
+  description = "bmo nixos system configuration";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -7,11 +7,6 @@
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
-    };
-    autofirma-nix = {
-      url = "github:nix-community/autofirma-nix";
-      inputs.home-manager.follows = "home-manager";
-      inputs.flake-parts.follows = "flake-parts";
     };
     helium-browser.url = "github:oxcl/nix-flake-helium-browser";
   };

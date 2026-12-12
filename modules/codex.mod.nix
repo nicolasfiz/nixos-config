@@ -1,4 +1,4 @@
-{ self, ... }:
+{ inputs, self, ... }:
 {
   flake.homeModules.development = self.homeModules.codex;
   flake.homeModules.codex =
@@ -6,7 +6,7 @@
     {
       imports = [ self.homeModules.ripgrep ];
 
-      home.packages = [ pkgs.codex ];
+      home.packages = [ inputs.codex-cli-nix.packages.${pkgs.stdenv.hostPlatform.system}.codex ];
 
       home.file.".codex/AGENTS.md".text = ''
         # Working preferences

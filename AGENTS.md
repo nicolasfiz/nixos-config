@@ -2,11 +2,11 @@
 
 ## Project Structure & Module Organization
 
-This `x86_64-linux` NixOS configuration uses dendritic architecture with flake-parts and Home Manager.
+This NixOS flake uses dendritic architecture with flake-parts and Home Manager.
 
 - `flake.nix` declares inputs and discovers `*.mod.nix` files recursively; `flake.lock` pins dependencies.
-- `hosts/bmo/` assembles the system and user configuration, including generated hardware settings.
-- `modules/` contains reusable features and companion assets, such as `niri/config.kdl` and `fish/functions/open-repo.fish`.
+- `hosts/<hostname>/` assembles the system and user configuration, including generated hardware settings.
+- `modules/` contains reusable features and companion assets, such as `niri/config.kdl` and `fish/functions/open-repository.fish`.
 - Use a local `TODOS.md` to track pending work.
 
 ## Dendritic Architecture & Creating Modules
@@ -29,13 +29,13 @@ Replace `example` with the feature/package name. Use `flake.nixosModules` for sy
 
 ## Build, Test, and Development Commands
 
-Run from the repository root:
+Run from the repository root. Replace `<hostname>` with a name from `nix eval --json .#nixosConfigurations --apply builtins.attrNames`.
 
 - `nix flake check`: validate outputs.
-- `nix build .#nixosConfigurations.bmo.config.system.build.toplevel`: build without activation.
-- `sudo nixos-rebuild test --flake .#bmo`: temporarily activate on the intended host.
-- `sudo nixos-rebuild switch --flake .#bmo`: activate and update the boot default.
-- `nixfmt modules/example.mod.nix`: format Nix code.
+- `nix build ".#nixosConfigurations.<hostname>.config.system.build.toplevel" --no-link`: build without activation.
+- `sudo nixos-rebuild test --flake ".#<hostname>"`: temporarily activate on the intended host.
+- `sudo nixos-rebuild switch --flake ".#<hostname>"`: activate and update the boot default.
+- `nix fmt -- modules/example.mod.nix`: format Nix code with the pinned nixfmt.
 
 Track new files with `git add <path>` before flake evaluation. Prefer modern `nix` commands over legacy equivalents. For dependency inspection, run `nix flake archive --json` separately, then inspect specific returned paths; avoid searching all of `/nix/store`. Use `jq` for JSON.
 
@@ -43,11 +43,11 @@ Track new files with `git add <path>` before flake evaluation. Prefer modern `ni
 
 Use two-space indentation and `nixfmt`; run `nixfmt` on every Nix file you modify. Helix also configures `nil`. Match feature filenames and exported names. Separate unrelated options with blank lines.
 
-Reference configurable values through `config.*`; reserve `let` for helpers and computations. Prefer `lib.getExe` for executable paths in generated scripts and aliases. Annotate embedded code with language comments, such as `/* bash */`. Keep host overrides in `hosts/bmo/`.
+Reference configurable values through `config.*`; reserve `let` for helpers and computations. Prefer `lib.getExe` for executable paths in generated scripts and aliases. Annotate embedded code with language comments, such as `/* bash */`. Keep host overrides in `hosts/<hostname>/`.
 
 ## Testing Guidelines
 
-No test framework, custom flake checks, or coverage target exists. Run flake checks and a system build; verify affected behavior after temporary activation when appropriate.
+Run `nix flake check` and a system build. The checks cover Niri configuration and Fish syntax. Define new checks alongside the feature under `perSystem.checks`. Verify affected behavior after temporary activation when appropriate.
 
 ## Commit & Pull Request Guidelines
 

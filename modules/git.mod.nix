@@ -16,6 +16,7 @@
 
       xdg.configFile."hunk/config.toml".text = ''
         mode = "split"
+        theme = "gruvbox-dark-hard"
       '';
 
       programs.git = {

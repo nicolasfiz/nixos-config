@@ -13,74 +13,231 @@
 
   flake.homeModules.desktop = self.homeModules.dms-shell;
   flake.homeModules.dms-shell =
+    { config, osConfig, ... }:
     {
-      config,
-      lib,
-      osConfig,
-      pkgs,
-      ...
-    }:
-    {
-      xdg.configFile."DankMaterialShell/themes/declarative-gruvbox-multi.json".source =
-        ./gruvbox-multi.json;
+      xdg.configFile."dms/themes/gruvbox-multi.json".source = ./gruvbox-multi.json;
 
-      xdg.configFile."DankMaterialShell/theme-settings.json".text = builtins.toJSON {
-        fontFamily = builtins.head osConfig.fonts.fontconfig.defaultFonts.sansSerif;
-        monoFontFamily = builtins.head osConfig.fonts.fontconfig.defaultFonts.monospace;
-        displayFontFamily = builtins.head osConfig.fonts.fontconfig.defaultFonts.sansSerif;
-        currentThemeName = "custom";
-        currentThemeCategory = "registry";
-        customThemeFile = "${config.xdg.configHome}/DankMaterialShell/themes/declarative-gruvbox-multi.json";
-        registryThemeVariants.gruvboxMulti.dark = {
-          flavor = "classic-hard-dark";
-          accent = "green";
+      xdg.configFile."dms/settings.json" = {
+        # Take ownership of the writable settings file created by DMS.
+        force = true;
+        text = builtins.toJSON {
+          configVersion = 42;
+
+          fontFamily = builtins.head osConfig.fonts.fontconfig.defaultFonts.sansSerif;
+          displayFontFamily = builtins.head osConfig.fonts.fontconfig.defaultFonts.sansSerif;
+          monoFontFamily = builtins.head osConfig.fonts.fontconfig.defaultFonts.monospace;
+
+          currentThemeName = "custom";
+          currentThemeCategory = "registry";
+          customThemeFile = "${config.xdg.configHome}/dms/themes/gruvbox-multi.json";
+          registryThemeVariants = {
+            gruvboxMaterial = "hard";
+            gruvboxMulti.dark = {
+              flavor = "classic-hard-dark";
+              accent = "green";
+            };
+          };
+          radiusStrength = 38;
+
+          networkPreference = "wifi";
+          osdPowerProfileEnabled = true;
+          appIdSubstitutions = [ ];
+          dmsWindowsFloatingSeeded = [ "niri" ];
+
+          cursorSettings = {
+            theme = "System Default";
+            size = 24;
+            niri = {
+              hideWhenTyping = false;
+              hideAfterInactiveMs = 0;
+            };
+            hyprland = {
+              hideOnKeyPress = false;
+              hideOnTouch = false;
+              inactiveTimeout = 0;
+            };
+            mango = {
+              cursorHideTimeout = 0;
+            };
+          };
+
+          builtInPluginSettings = {
+            dms_settings_search.trigger = "?";
+            dms_clipboard_search.trigger = "cb";
+            dms_power.trigger = "pw";
+            dms_qr_generator.trigger = "qrg";
+          };
+
+          barConfigs = [
+            {
+              id = "default";
+              name = "Main Bar";
+              enabled = true;
+              position = 0;
+              screenPreferences = [ "all" ];
+              showOnLastDisplay = true;
+
+              leftWidgets = [
+                "launcherButton"
+                "workspaceSwitcher"
+                "focusedWindow"
+              ];
+              centerWidgets = [
+                "music"
+                "clock"
+                "weather"
+              ];
+              rightWidgets = [
+                "systemTray"
+                "keyboard_layout_name"
+                "clipboard"
+                "cpuUsage"
+                "memUsage"
+                "notificationButton"
+                "battery"
+                {
+                  id = "controlCenterButton";
+                  enabled = true;
+                  showMicPercent = true;
+                }
+              ];
+
+              spacing = 4;
+              innerPadding = 4;
+              barInsetPadding = -1;
+              barLengthPadding = 0;
+              bottomGap = 0;
+              attachToScreenEdge = false;
+              transparency = 1;
+              widgetTransparency = 1;
+              squareCorners = false;
+              noBackground = false;
+              maximizeWidgetIcons = false;
+              maximizeWidgetText = false;
+              widgetPadding = 8;
+              batteryColorMode = "theme";
+
+              gothCornersEnabled = false;
+              gothCornerRadiusOverride = false;
+              gothCornerRadiusValue = 12;
+              borderEnabled = false;
+              borderColor = "surfaceText";
+              borderOpacity = 1;
+              borderThickness = 1;
+              widgetOutlineEnabled = false;
+              widgetOutlineColor = "primary";
+              widgetOutlineOpacity = 1;
+              widgetOutlineThickness = 1;
+              fontScale = 1;
+              iconScale = 1;
+
+              autoHide = false;
+              autoHideStrict = false;
+              autoHideDelay = 250;
+              showOnWindowsOpen = false;
+              openOnOverview = false;
+              visible = true;
+              popupGapsAuto = true;
+              popupGapsManual = 4;
+              maximizeDetection = true;
+              useOverlayLayer = false;
+
+              scrollEnabled = true;
+              scrollXBehavior = "focusWindow";
+              scrollYBehavior = "workspace";
+
+              shadowIntensity = 0;
+              shadowOpacity = 60;
+              shadowColorMode = "default";
+              shadowCustomColor = "#000000";
+
+              clickThrough = false;
+              hoverPopouts = false;
+              hoverPopoutDelay = 150;
+              island = false;
+              followInterfaceStyle = true;
+              widgetFollowInterfaceStyle = true;
+            }
+          ];
+
+          dockConfigs = [
+            {
+              id = "dock";
+              name = "Dock";
+              enabled = false;
+              screenPreferences = [ "all" ];
+              showOnLastDisplay = true;
+              position = 1;
+
+              mode = "compact";
+              taskbarAlign = "center";
+              widgetExpansion = "popout";
+              iconSize = 40;
+              spacing = 4;
+              itemSpacing = 4;
+              margin = 0;
+              bottomGap = 0;
+              transparency = 1;
+              followInterfaceStyle = true;
+
+              autoHide = false;
+              smartAutoHide = false;
+              useOverlayLayer = false;
+              editOnRightClick = false;
+              showOnFullscreen = false;
+              openOnOverview = false;
+              groupByApp = false;
+              separatePinnedAndRunningApps = false;
+              restoreSpecialWorkspaceOnClick = false;
+              isolateDisplays = false;
+              indicatorStyle = "circle";
+
+              borderEnabled = false;
+              borderColor = "surfaceText";
+              borderOpacity = 1;
+              borderThickness = 1;
+
+              launcherEnabled = false;
+              launcherLogoMode = "apps";
+              launcherLogoCustomPath = "";
+              launcherLogoColorOverride = "";
+              launcherLogoSizeOffset = 0;
+              launcherLogoBrightness = 0.5;
+              launcherLogoContrast = 1;
+
+              maxVisibleApps = 0;
+              maxVisibleRunningApps = 0;
+              showOverflowBadge = true;
+              showTrash = false;
+              trashFileManager = "default";
+              trashCustomCommand = "";
+
+              magnification = false;
+              magnificationScale = 130;
+              magnificationProfile = "parabolic";
+              magnificationExpand = false;
+
+              order = [ ];
+              widgets = [
+                {
+                  id = "dock_launcher";
+                  widgetId = "dockLauncher";
+                  enabled = true;
+                }
+                {
+                  id = "dock_apps";
+                  widgetId = "appsDock";
+                  enabled = true;
+                }
+                {
+                  id = "dock_trash";
+                  widgetId = "dockTrash";
+                  enabled = true;
+                }
+              ];
+            }
+          ];
         };
       };
-
-      # Keep the bar and other settings writable through the DMS UI.
-      home.activation.dmsTheme = lib.hm.dag.entryAfter [ "linkGeneration" ] /* bash */ ''
-        dms_settings=${lib.escapeShellArg "${config.xdg.configHome}/DankMaterialShell/settings.json"}
-        dms_theme=${
-          lib.escapeShellArg (toString config.xdg.configFile."DankMaterialShell/theme-settings.json".source)
-        }
-        if [ -f "$dms_settings" ]; then
-          dms_existing="$dms_settings"
-        else
-          dms_existing=${pkgs.writeText "dms-empty-settings.json" "{}"}
-        fi
-
-        dms_merged=$(${lib.getExe pkgs.jq} -s '
-          def is_layout:
-            . == "keyboard_layout_name" or
-            (type == "object" and (.id == "keyboard_layout_name" or .widgetId == "keyboard_layout_name"));
-          (.[0] * .[1]) |
-          .barConfigs //= [{
-            id: "default", name: "Main Bar", enabled: true, position: 0,
-            screenPreferences: ["all"], showOnLastDisplay: true,
-            leftWidgets: ["launcherButton", "workspaceSwitcher", "focusedWindow"],
-            centerWidgets: ["music", "clock", "weather"],
-            rightWidgets: ["systemTray", "clipboard", "cpuUsage", "memUsage", "notificationButton", "battery", "controlCenterButton"]
-          }] |
-          .barConfigs |= map(
-            if .id == "default" then
-              ([.leftWidgets[]?, .centerWidgets[]?, .rightWidgets[]?] | map(select(is_layout)) | first // "keyboard_layout_name") as $layout |
-              .leftWidgets |= map(select(is_layout | not)) |
-              .centerWidgets |= map(select(is_layout | not)) |
-              .rightWidgets |= (map(select(is_layout | not)) as $widgets |
-                ($widgets | map(. == "clipboard" or (type == "object" and (.id == "clipboard" or .widgetId == "clipboard"))) | index(true)) as $index |
-                ($index // ($widgets | length)) as $position |
-                $widgets[:$position] + [$layout] + $widgets[$position:])
-            else . end
-          )
-        ' "$dms_existing" "$dms_theme")
-        if ! ${pkgs.diffutils}/bin/cmp -s "$dms_settings" <(printf '%s\n' "$dms_merged"); then
-          run ${pkgs.coreutils}/bin/mkdir -p "$(${pkgs.coreutils}/bin/dirname "$dms_settings")"
-          if [ "''${DRY_RUN:-0}" != 1 ]; then
-            dms_temp=$(${pkgs.coreutils}/bin/mktemp "$dms_settings.XXXXXX")
-            printf '%s\n' "$dms_merged" > "$dms_temp"
-            ${pkgs.coreutils}/bin/mv "$dms_temp" "$dms_settings"
-          fi
-        fi
-      '';
     };
 }

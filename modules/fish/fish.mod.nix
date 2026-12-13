@@ -23,19 +23,20 @@
           }
         ];
 
-        shellAliases = {
-          lzg = "lazygit";
-          y = "yazi";
-          repo = "open-repository";
-          zed = "zeditor";
-          e = "eza";
-        };
+        shellAliases.repo = "open-repository";
 
-        interactiveShellInit = ''
+        interactiveShellInit = /* fish */ ''
           set --global fish_greeting
         '';
       };
 
       xdg.configFile."fish/functions/open-repository.fish".source = ./functions/open-repository.fish;
     };
+
+  perSystem = { lib, pkgs, ... }: {
+    checks.open-repository = pkgs.runCommand "check-open-repository" { } /* bash */ ''
+      ${lib.getExe pkgs.fish} --no-config --no-execute ${./functions/open-repository.fish}
+      touch "$out"
+    '';
+  };
 }

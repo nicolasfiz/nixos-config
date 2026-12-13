@@ -2,9 +2,15 @@
 {
   flake.homeModules.desktop = self.homeModules.zed;
   flake.homeModules.zed =
-    { pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     {
       home.packages = [ pkgs.nil ];
+      programs.fish.shellAliases.zed = lib.getExe config.programs.zed-editor.package;
 
       programs.zed-editor = {
         enable = true;

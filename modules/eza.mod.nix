@@ -2,8 +2,9 @@
 {
   flake.homeModules.shell = self.homeModules.eza;
   flake.homeModules.eza =
-    { pkgs, ... }:
+    { lib, pkgs, ... }:
     {
       home.packages = [ pkgs.eza ];
+      programs.fish.shellAliases.e = lib.getExe pkgs.eza;
     };
 }

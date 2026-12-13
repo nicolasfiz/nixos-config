@@ -2,8 +2,9 @@
 {
   flake.homeModules.shell = self.homeModules.yazi;
   flake.homeModules.yazi =
-    { pkgs, ... }:
+    { lib, pkgs, ... }:
     {
       home.packages = [ pkgs.yazi ];
+      programs.fish.shellAliases.y = lib.getExe pkgs.yazi;
     };
 }

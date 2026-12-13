@@ -49,12 +49,19 @@ Reference configurable values through `config.*`; reserve `let` for helpers and 
 
 Run `nix flake check` and a system build. The checks cover Niri configuration and Fish syntax. Define new checks alongside the feature under `perSystem.checks`. Verify affected behavior after temporary activation when appropriate.
 
-## Commit & Pull Request Guidelines
+## Commit Guidelines
 
 Use `scope: imperative summary` when writing or suggesting commit messages.
-Choose the module or feature name as the scope, the host name for host-specific
-changes, and `flake` for input or lockfile updates. Name the behavior that changes
-or the inputs being updated. Keep each commit focused on one logical change.
+
+- Use the feature name for module changes and the hostname for host-specific changes.
+- Use `flake` for flake infrastructure, inputs and lockfile updates.
+- Use `treewide` for repository-wide changes.
+- Use `docs` for documentation and `agents` for agent instructions.
+- Start the summary with a lowercase imperative verb and omit the trailing period.
+- Aim for a subject line under 72 characters, including the scope.
+- Name the behavior that changes or the inputs being updated.
+- Keep each commit focused on one logical change.
+- Explain non-obvious decisions in the commit body.
 
 ```text
 direnv: enable nix-direnv with Fish integration
@@ -62,6 +69,9 @@ ghostty: bind Ctrl+Shift+H to paste scrollback
 git: add diff tools and enable verbose commits
 nix: install dix
 flake: update nixpkgs and Home Manager
+treewide: format Nix modules with nixfmt
+docs: explain how to add a host
+agents: document commit conventions
 ```
 
 ## Configuration Safety

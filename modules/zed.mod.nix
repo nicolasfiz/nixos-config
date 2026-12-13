@@ -19,6 +19,24 @@
         userSettings = {
           helix_mode = true;
 
+          # Match Helix's Gruvbox colors for Nix attributes and parameters.
+          theme_overrides =
+            let
+              gruvbox = color: {
+                syntax = {
+                  "variable.member".color = color;
+                  "variable.parameter" = {
+                    inherit color;
+                    font_style = "italic";
+                  };
+                };
+              };
+            in
+            {
+              "Gruvbox Dark" = gruvbox "#83a598";
+              "Gruvbox Light" = gruvbox "#076678";
+            };
+
           command_aliases = {
             bc = "tabclose";
             bco = "tabonly";

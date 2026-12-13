@@ -19,14 +19,22 @@
   };
 
   perSystem =
-    { pkgs, lib, ... }:
     {
-      packages.niri =
-        let
-          config = pkgs.writeText "niri-config.kdl" (builtins.readFile ./config.kdl);
-        in
-        pkgs.writeShellScriptBin "niri" /* bash */ ''
-          exec ${lib.getExe pkgs.niri} --config ${config} "$@"
-        '';
+      config,
+      pkgs,
+      lib,
+      ...
+    }:
+    {
+      packages.niri = pkgs.writeShellScriptBin "niri" /* bash */ ''
+        # A leading --config would prevent Niri from parsing subcommands.
+        export NIRI_CONFIG=${./config.kdl}
+        exec ${lib.getExe pkgs.niri} "$@"
+      '';
+
+      checks.niri-config = pkgs.runCommand "check-niri-config" { } /* bash */ ''
+        ${lib.getExe config.packages.niri} validate
+        touch "$out"
+      '';
     };
 }

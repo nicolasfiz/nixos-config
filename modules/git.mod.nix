@@ -2,7 +2,12 @@
 {
   flake.homeModules.development = self.homeModules.git;
   flake.homeModules.git =
-    { lib, pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     {
       home.packages = [
         pkgs.hunk
@@ -15,6 +20,13 @@
 
       programs.git = {
         enable = true;
+
+        signing = {
+          format = "ssh";
+          key = "${config.home.homeDirectory}/.ssh/id_ed25519.pub";
+          signByDefault = true;
+        };
+
         settings = {
           url."git@github.com:".insteadOf = "https://github.com/";
 

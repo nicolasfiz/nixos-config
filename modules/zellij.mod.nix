@@ -1,91 +1,38 @@
 { self, ... }:
 {
   flake.homeModules.shell = self.homeModules.zellij;
-
   flake.homeModules.zellij =
-    { ... }:
     let
-      primaryModes = [
+      switchMode = key: mode: {
+        bind = {
+          _args = [ key ];
+          _children = [ { SwitchToMode._args = [ mode ]; } ];
+        };
+      };
+
+      # Press the shortcut again to return to normal. Locked mode passes Alt keys through.
+      toggleMode = mode: key: [
+        { ${mode}._children = [ (switchMode key "normal") ]; }
         {
-          mode = "pane";
-          key = "p";
-        }
-        {
-          mode = "resize";
-          key = "n";
-        }
-        {
-          mode = "scroll";
-          key = "s";
-        }
-        {
-          mode = "session";
-          key = "o";
-        }
-        {
-          mode = "tab";
-          key = "t";
-        }
-        {
-          mode = "move";
-          key = "m";
+          shared_except = {
+            _args = [
+              mode
+              "locked"
+            ];
+            _children = [ (switchMode key mode) ];
+          };
         }
       ];
-      primaryModeKeybinds =
-        { mode, key }:
-        let
-          keys = [ "Alt ${key}" ];
-        in
-        [
-          # Pressing the same shortcut while already in the mode
-          # returns to normal mode.
-          {
-            ${mode}._children = [
-              {
-                bind = {
-                  _args = keys;
-                  _children = [
-                    { SwitchToMode._args = [ "normal" ]; }
-                  ];
-                };
-              }
-            ];
-          }
-
-          # Enter the mode from everywhere except locked
-          # and the mode itself.
-          {
-            shared_except = {
-              _args = [
-                mode
-                "locked"
-              ];
-
-              _children = [
-                {
-                  bind = {
-                    _args = keys;
-                    _children = [
-                      { SwitchToMode._args = [ mode ]; }
-                    ];
-                  };
-                }
-              ];
-            };
-          }
-        ];
     in
     {
       programs.zellij = {
         enable = true;
-
         settings = {
           theme = "gruvbox-dark";
           default_mode = "normal";
 
           keybinds._children = [
             {
-              # Remove the default primary Ctrl bindings.
               unbind._args = [
                 "Ctrl g"
                 "Ctrl h"
@@ -96,41 +43,20 @@
                 "Ctrl t"
               ];
             }
-
-            # Ctrl+a acts as an escape hatch:
-            # lock Zellij and let the application receive everything.
             {
               shared_except = {
                 _args = [ "locked" ];
-
-                _children = [
-                  {
-                    bind = {
-                      _args = [ "Ctrl a" ];
-                      _children = [
-                        { SwitchToMode._args = [ "locked" ]; }
-                      ];
-                    };
-                  }
-                ];
+                _children = [ (switchMode "Ctrl a" "locked") ];
               };
             }
-
-            # Ctrl+a again unlocks Zellij.
-            {
-              locked._children = [
-                {
-                  bind = {
-                    _args = [ "Ctrl a" ];
-                    _children = [
-                      { SwitchToMode._args = [ "normal" ]; }
-                    ];
-                  };
-                }
-              ];
-            }
+            { locked._children = [ (switchMode "Ctrl a" "normal") ]; }
           ]
-          ++ builtins.concatMap primaryModeKeybinds primaryModes;
+          ++ toggleMode "pane" "Alt p"
+          ++ toggleMode "resize" "Alt n"
+          ++ toggleMode "scroll" "Alt s"
+          ++ toggleMode "session" "Alt o"
+          ++ toggleMode "tab" "Alt t"
+          ++ toggleMode "move" "Alt m";
         };
       };
 

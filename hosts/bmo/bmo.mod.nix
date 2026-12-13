@@ -7,8 +7,6 @@
       self.homeModules.development
     ];
 
-    home.username = "nico";
-    home.homeDirectory = "/home/nico";
     home.stateVersion = "25.11";
 
     xdg.configFile."kxkbrc" = {
@@ -27,9 +25,9 @@
   };
 
   flake.nixosConfigurations.bmo = inputs.nixpkgs.lib.nixosSystem {
-    system = "x86_64-linux";
     modules = [
       self.nixosModules.default
+      self.nixosModules.boot
       self.nixosModules.desktop
       ./hardware-configuration.nix
       (

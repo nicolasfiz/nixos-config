@@ -9,6 +9,11 @@
 
     home.stateVersion = "25.11";
 
+    programs.git.settings.user = {
+      name = "nicolasfiz";
+      email = "48472860+nicolasfiz@users.noreply.github.com";
+    };
+
     xdg.configFile."kxkbrc" = {
       force = true;
       text = ''

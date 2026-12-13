@@ -1,7 +1,7 @@
 { self, ... }:
 {
   flake.homeModules.development = self.homeModules.helix;
-  flake.homeModules.helix = { pkgs, ... }: {
+  flake.homeModules.helix = { lib, pkgs, ... }: {
     home.packages = [ pkgs.nixfmt ];
 
     programs.helix = {
@@ -15,11 +15,11 @@
           bufferline = "multiple";
           popup-border = "all";
 
-          # Autocomplete a bit faster
+          # Show completions after one character and a 50 ms pause.
           completion-trigger-len = 1;
           completion-timeout = 50;
 
-          # Useful diagnostics
+          # Show hints at line ends and more detail for warnings and errors under the cursor.
           end-of-line-diagnostics = "hint";
 
           lsp = {
@@ -35,7 +35,6 @@
             insert = "bar";
             select = "underline";
           };
-
         };
       };
 
@@ -44,7 +43,7 @@
           {
             name = "nix";
             language-servers = [ "nil" ];
-            formatter.command = "nixfmt";
+            formatter.command = lib.getExe pkgs.nixfmt;
             auto-format = true;
           }
         ];
@@ -56,7 +55,6 @@
 
         # Nix
         nil
-        nixfmt
       ];
     };
 
